@@ -3,7 +3,7 @@ sort: 1
 ---
 # What is a Tech2?
 
-The Tech2 is a handheld diagnostic scanner for cars of General Motors brands, such as SAAB, Opel, Vauxhall, Holden, Chevrolet and Cadillac. Garages of these brands used it for years as their standard tool.
+The Tech2 is a handheld diagnostic scanner for cars of General Motors brands: Buick, Cadillac, Chevrolet, Daewoo, Geo, GMC, Holden, HSV, Hummer, Isuzu, Oldsmobile, Opel, Pontiac, SAAB, Saturn, Suzuki and Vauxhall. Garages of these brands used it for years as their standard tool.
 
 ## What can it do?
 
@@ -26,7 +26,24 @@ This is useful for a second-hand part too. The radio of a SAAB, for example, is 
 
 ## Which cars?
 
-The available software covers cars from the late 1980s to about 2014, depending on the brand. See the [available .bin files](/content/tech2_pcmcia/available_tech2_.bin-files/) for the brands and years. Newer cars with a CAN bus also need a [CANdi module](/content/tech2/tech2_using/connecting_to_vehicle.html#candi).
+The available software covers cars from the late 1980s to about 2014, depending on the brand. These brands are in the .bin files:
+
+| Brand | File |
+| --- | --- |
+| Buick, GMC, Hummer, Oldsmobile and Pontiac | [GM](/content/tech2_pcmcia/available_tech2_.bin-files/tech2_gm.html) or [GM NAO](/content/tech2_pcmcia/available_tech2_.bin-files/tech2_gm_nao.html) |
+| Cadillac | [GM](/content/tech2_pcmcia/available_tech2_.bin-files/tech2_gm.html) or [GM NAO](/content/tech2_pcmcia/available_tech2_.bin-files/tech2_gm_nao.html). The European BLS has [its own file](/content/tech2_pcmcia/available_tech2_.bin-files/tech2_cadillac_.html). |
+| Chevrolet and Geo | [GM](/content/tech2_pcmcia/available_tech2_.bin-files/tech2_gm.html) or [GM NAO](/content/tech2_pcmcia/available_tech2_.bin-files/tech2_gm_nao.html). There is also [a file for the Chevrolet HHR](/content/tech2_pcmcia/available_tech2_.bin-files/tech2_opel_gt_chevrolet_hhr.html). |
+| Daewoo | Some models are named in the files of [GM NAO](/content/tech2_pcmcia/available_tech2_.bin-files/tech2_gm_nao.html), [Opel / Vauxhall](/content/tech2_pcmcia/available_tech2_.bin-files/tech2_opel_vauxhall.html) and [Holden](/content/tech2_pcmcia/available_tech2_.bin-files/tech2_holden.html) |
+| Holden and HSV | [Holden](/content/tech2_pcmcia/available_tech2_.bin-files/tech2_holden.html) |
+| Isuzu | [Isuzu](/content/tech2_pcmcia/available_tech2_.bin-files/tech2_isuzu.html) |
+| Opel and Vauxhall | [Opel / Vauxhall](/content/tech2_pcmcia/available_tech2_.bin-files/tech2_opel_vauxhall.html). The Opel GT has [its own file](/content/tech2_pcmcia/available_tech2_.bin-files/tech2_opel_gt_chevrolet_hhr.html). |
+| SAAB | [SAAB](/content/tech2_pcmcia/available_tech2_.bin-files/tech2_saab.html), or [SAAB NAO](/content/tech2_pcmcia/available_tech2_.bin-files/tech2_saab_nao.html) for North America |
+| Saturn | [GM](/content/tech2_pcmcia/available_tech2_.bin-files/tech2_gm.html) or [GM NAO](/content/tech2_pcmcia/available_tech2_.bin-files/tech2_gm_nao.html). The Saturn Astra has [a file for Tech2Win](/content/tech2_pcmcia/available_tech2win_.bin-files/tech2win_saturn_astra.html). |
+| Suzuki | [Suzuki](/content/tech2_pcmcia/available_tech2_.bin-files/tech2_suzuki.html) |
+
+"NAO" stands for North American Operations, the cars for North America. We found the names in the files themselves. This doesn't mean that every model and year of a brand is supported, so also look at the years on the page of the file.
+
+Newer cars with a CAN bus also need a [CANdi module](/content/tech2/tech2_using/connecting_to_vehicle.html#candi).
 
 ## How does it work?
 
