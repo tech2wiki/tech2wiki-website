@@ -35,15 +35,15 @@ On the start screen/homepage of GlobalTIS, click on `Software Download (SWDL)`.
 
 _Note:_ The start screen of GlobalTIS may look different depending on the version you are running.
 
-![](write_globaltis_01.webp)
+![GlobalTIS home page with Software Download (SWDL) marked](write_globaltis_01.webp)
 
 The following information page will displayed, press `Start Software Download`.
 
-![](write_globaltis_02.webp)
+![GlobalTIS page with the Start Software Download button](write_globaltis_02.webp)
 
 _Note:_ Depending on the version of Java you are running you may get a warning message regarding using an outdated program. If so, click `Allow`.
 
-![](write_globaltis_03.webp)
+![Security warning about an outdated Java version, with Allow and Don't allow buttons](write_globaltis_03.webp)
 
 In the next step you will be prompted to select the diagnostic tool and update mode you want to use. For update mode you have two options to choose between;
 
@@ -55,44 +55,44 @@ In the next step you will be prompted to select the diagnostic tool and update m
 
 Select `Custom` and press `Next`.
 
-![](write_globaltis_04.webp)
+![Select Diagnostic Tool window with the Custom update mode marked](write_globaltis_04.webp)
 
 GlobalTIS will now establish communication with the Tech2 initiate the device to test the connection, you will see the following message for a short while:
 
-![](write_globaltis_05.webp)
+![Message: Please wait! Init device.](write_globaltis_05.webp)
 
 When the initiation is finished you will see the software versions available in your installed version of GlobalTIS. To see the available languages, double-click on a folder of a software version to expand them.
 
-![](write_globaltis_06.webp)
+![Select the Applications window listing the available software versions](write_globaltis_06.webp)
 
 Mark the software version and language you wish to write to your PCMCIA card and then press `Select`. 
 
 The software version you have chosen will now be displayed on the right side of the Software Download window. When the selected version and language is the one you wish to write to the PCMCIA card, press `Download >`.
 
-![](write_globaltis_07.webp)
+![Select the Applications window with version 146.000 English selected](write_globaltis_07.webp)
 
 GlobalTIS will now establish communication with the Tech2 and initiate the device again.
 
-![](write_globaltis_08.webp)
+![Message: Please wait! Init device.](write_globaltis_08.webp)
 
 Then GlobalTIS will read the content of the PCMCIA card inserted to the Tech2.
 
-![](write_globaltis_08.webp)
+![Message: Please wait! Reading content of Diagnostic Tool.](write_globaltis_09.webp)
 
 GlobalTIS will now start to erase the content on the PCMCIA card.
 
-![](write_globaltis_09.webp)
+![Erase progress at 41 percent](write_globaltis_10.webp)
 
 During the process the Tech2 will show the following screen:
 
-![](write_globaltis_10.webp)
+![Tech2 screen showing Download Mode, RS232 Connection](write_globaltis_11.webp)
 
 When the erasing process is finished GlobalTIS will start to download/write the new software to the PCMCIA card.
 
-![](write_globaltis_11.webp)
+![Erase finished and download progress at 1 percent](write_globaltis_12.webp)
 
 When the downloading/writing process is finished you will see the following screen:
 
-![](write_globaltis_12.webp)
+![Download Finished window listing the installed software](write_globaltis_13.webp)
 
 The new software have now been written to your PCMCIA card, you can click `Close` and disconnect the Tech2 from your computer.

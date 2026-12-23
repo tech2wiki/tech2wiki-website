@@ -1,67 +1,144 @@
 ---
 sort: 700
 ---
-# Testing changes locally
+# Testing your changes
 
-You can test the changes locally by using a local installation of Ruby and Jekyll.
+You can run the wiki on your own computer and see your changes before you send them in. Nobody else can see this version.
 
-## Running Ruby/Jekyll on Windows
+## What do you need?
 
-To run the Tech2wiki locally on you Windows (virtual) machine additional software is required
-### Requirements
+*   A [clone of the wiki](/content/contributing_to_tech2wiki/cloning_the_repo.html)
+*   A text editor, for example [Visual Studio Code](https://code.visualstudio.com)
+*   Ruby, the programming language that the website is built with. GitHub uses version 3.3, so that is the safest choice.
 
-*   Microsoft Windows 10
-*   [Ruby+Devkit 2.7.x (x64)](https://github.com/oneclick/rubyinstaller2/releases/download/RubyInstaller-2.7.2-1/rubyinstaller-devkit-2.7.2-1-x64.exe)
-*   [GitHub Desktop](https://central.github.com/deployments/desktop/desktop/latest/win32)
-*   [Microsoft Visual Studio Code](https://code.visualstudio.com/docs/?dv=win)
+You only install Ruby once. Choose your system:
 
-Optional
-*   [Github Pages Markdown Cheatsheet](/assets/pdf/markdown-cheatsheet-online.pdf) to peek at while creating content
-*   [7Zip](https://www.7-zip.org/download.html) for ease of (de)crunching files
-*   [GIMP](https://download.gimp.org/pub/gimp/v2.10/windows/) to beautify the visual content
+*   [Windows](#installing-on-windows)
+*   [Linux](#installing-on-linux)
+*   [macOS](#installing-on-macos)
 
+## Installing on Windows
 
-### Creating a local Jekyll instance
+1.  Go to the [RubyInstaller downloads](https://rubyinstaller.org/downloads/).
+2.  Download __Ruby+Devkit 3.3__ (x64). The website recommends a newer version, but 3.3 is the one that GitHub uses.
+3.  Run the installer and keep all default options.
+4.  Leave `Run 'ridk install'` switched on in the last window. A black window opens.
+5.  Choose `MSYS2 and MINGW development toolchain`, and press `Enter`.
+6.  Open a __new__ Command Prompt and enter:
 
-*   Download the [Ruby+Devkit 2.7.x (x64)](https://github.com/oneclick/rubyinstaller2/releases/download/RubyInstaller-2.7.2-1/rubyinstaller-devkit-2.7.2-1-x64.exe)
-*   Run the setup using the default values
-*   Have the installer run the `ridk install`, as per default installation
-*   Press `Enter` to use the default
-*   Start a new `cmd.exe` to ensure that the environment variables are freshly loaded.
-*   start `gem install jekyll bundler` on the command line interface
+    ```
+    gem install bundler
+    ```
 
-### Starting a local copy of the website
+Continue with [Starting the wiki](#starting-the-wiki).
 
-Start `cmd.exe`
+## Installing on Linux
 
-Navigate in the command line to the cloned copy of the [Tech2Wiki repository]({{ site.repo }})
+These steps are for Ubuntu and Debian. For other distributions, see the [Jekyll documentation](https://jekyllrb.com/docs/installation/other-linux/).
 
-`cd c:\development\tech2wiki.com`
+1.  Install Ruby and the build tools:
 
-Start the Jekyll in webserver mode
+    ```sh
+    sudo apt-get install ruby-full build-essential zlib1g-dev
+    ```
 
-`bundler exec jekyll serve`
+2.  Have extra software installed in your home folder, so that you don't need `sudo` for it:
 
-When hitting a `GemNotFound` error please run the `bundler update`
+    ```sh
+    echo 'export GEM_HOME="$HOME/gems"' >> ~/.bashrc
+    echo 'export PATH="$HOME/gems/bin:$PATH"' >> ~/.bashrc
+    source ~/.bashrc
+    ```
 
-Start a web browser for `http://127.0.0.1:4000`
+3.  Install Bundler:
 
-You can easily modify the website by changing the markdown files prior to uploading it to your GitHub repository.
+    ```sh
+    gem install bundler
+    ```
 
-_Note:_ It may take some seconds before the changes are visible in your local instance of the website.
+Continue with [Starting the wiki](#starting-the-wiki).
 
----
-## Running Ruby/Jekyll on Linux
+## Installing on macOS
 
-To run the Tech2wiki locally on your Linux (virtual) machine additional software is required.
+Don't use the Ruby version that comes with macOS. Install a separate one with [Homebrew](https://brew.sh).
 
-[insert instructions]
+1.  Install Ruby 3.3:
 
----
-## Running Ruby/Jekyll on MacOS
+    ```sh
+    brew install chruby ruby-install
+    ruby-install ruby 3.3
+    ```
 
-To run the Tech2wiki locally on your MacOS (virtual) machine additional software is required.
+2.  Follow the [Jekyll documentation for macOS](https://jekyllrb.com/docs/installation/macos/) to use this version in your terminal.
+3.  Open a new terminal and enter `ruby -v`. It must show version 3.3.
+4.  Install Bundler:
 
-[insert instructions]
+    ```sh
+    gem install bundler
+    ```
 
----
+## Starting the wiki
+
+1.  Open a terminal, or the Command Prompt on Windows, and go to the folder of the wiki:
+
+    ```sh
+    cd tech2wiki-website
+    ```
+
+2.  Install the software that the wiki needs. You only have to do this the first time, and it takes a few minutes:
+
+    ```sh
+    bundle install
+    ```
+
+3.  Start the wiki:
+
+    ```sh
+    bundle exec jekyll serve
+    ```
+
+4.  Wait until you see `Server running`.
+5.  Open `http://127.0.0.1:4000` in your browser.
+
+Keep the terminal open while you are working. Press `Ctrl+C` in it to stop.
+
+## Looking at your changes
+
+1.  Change a file and save it.
+2.  Wait until the terminal shows `done`.
+3.  Reload the page in your browser.
+
+## What do you check?
+
+*   Is your page in the menu, in the right place?
+*   Are all lists, tables and images shown correctly?
+*   Do your links work?
+*   Is the page easy to read in a narrow window, as on a phone?
+
+## You still see the old version
+
+To save time, the wiki only rebuilds the pages that have changed. It sometimes misses a change, for example if you change a title or save many files at once. Stop the wiki with `Ctrl+C` and rebuild everything:
+
+```sh
+rm -f .jekyll-metadata
+bundle exec jekyll serve
+```
+
+On Windows, use `del .jekyll-metadata` for the first line. Then reload the page with `Ctrl+Shift+R`, or `Cmd+Shift+R` on macOS.
+
+## It doesn't work
+
+| Message or problem | Solution |
+| --- | --- |
+| `bundle: command not found` | Open a new terminal. If that doesn't help, repeat `gem install bundler`. On Linux, also check step 2 of the installation. |
+| `Could not locate Gemfile` | You are in the wrong folder. Go to the folder of the wiki first. |
+| `GemNotFound` | Enter `bundle install` again. If that doesn't help, enter `bundle update`. |
+| `Address already in use` | The wiki is already running in another terminal. Stop it there. |
+| A message about `faraday-retry` or `GitHub API authentication` | You can ignore this. The wiki works normally. |
+| `ERROR ... not found` with the name of an image | The image is missing, or its name is spelled differently on the page. |
+
+Do you still have a problem? [Ask your question on GitHub]({{ site.repo }}issues), and copy the complete message.
+
+## Next step
+
+Is everything correct? Then [save and send in your change](/content/contributing_to_tech2wiki/branching_strategy.html#step-3-save-your-change).

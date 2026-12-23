@@ -1,9 +1,42 @@
-<!-- Global site tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=UA-190232947-3"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'UA-190232947-3');
-</script>
+{%- comment -%} Extra tags for the page head go here. {%- endcomment -%}
+{%- comment -%} Keep the checksum on the same line as its download link {%- endcomment -%}
+<style>
+.markdown-body td:has(a[href*="/assets/binfiles/"]) { white-space: nowrap; }
+.markdown-body a[href*="/assets/binfiles/"] + code { font-size: 75%; }
+</style>
+{%- comment -%} Colours of the Tech2 screen. Change them in :root; theme_color in _includes/rest/defaults.liquid is the same blue. {%- endcomment -%}
+<style>
+:root {
+    --screen: #4343f7;
+    --screen-link: #3535e0;
+    --screen-text: #b9b9ff;
+    --screen-dark: #17173f;
+    --screen-darker: #0f0f2e;
+    --screen-line: #d9d9f5;
+    --screen-light: #f5f5ff;
+    --toc-1: #e6e6fc; --toc-2: #cfcff8; --toc-3: #b9b9f4; --toc-4: #a5a5ef;
+    --toc-5: #e6e6fc; --toc-6: #cfcff8; --toc-7: #b9b9f4; --toc-8: #a5a5ef;
+    --toc-9: #e6e6fc; --toc-10: #cfcff8; --toc-11: #b9b9f4; --toc-12: #a5a5ef;
+}
+.header { background: var(--screen); }
+.header input { border-color: var(--screen-link); }
+.form-control:focus { border-color: var(--screen); box-shadow: 0 0 0 3px rgba(67, 67, 247, .35); }
+.sidebar { background: var(--screen-dark); }
+.toctree .caption { color: var(--screen-text); }
+.toctree > ul .toc.current a { color: #26264f; }
+.toctree > ul > .toc:not(.current) > a:active, .addons-wrap .status:active { background: var(--screen-link); }
+.addons-wrap { background-color: var(--screen-darker); }
+.addons-wrap .status { background-color: var(--screen-darker); }
+.addons-wrap .status .branch .name { color: var(--screen-text); }
+a, .markdown-body a, .markdown-body a code { color: var(--screen-link); }
+.markdown-body a:hover { color: #6a6aff; }
+.markdown-body h1, .markdown-body h2, .markdown-body h3, .markdown-body h4 { color: #20205c; }
+.markdown-body h1, .markdown-body h2 { border-bottom-color: var(--screen-line); }
+.markdown-body hr { background-color: var(--screen-line); }
+.markdown-body code { color: #2b2b8f; border-color: var(--screen-line); background-color: var(--screen-light); }
+.markdown-body .highlight pre, .markdown-body pre { border-color: var(--screen-line); background-color: var(--screen-light); }
+.markdown-body pre > code { color: #30304f; background: transparent; }
+.markdown-body table th { background-color: #e6e6fc; }
+.markdown-body table th, .markdown-body table td { border-color: var(--screen-line); }
+.markdown-body table tr:nth-child(2n) { background-color: var(--screen-light); }
+</style>

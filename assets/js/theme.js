@@ -1,5 +1,16 @@
+function escapeHTML(text) {
+  const entities = {
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  };
+  return String(text).replace(/[&<>"']/g, (char) => entities[char]);
+}
+
 function search(data) {
-  let text = new URL(location.href).searchParams.get("q");
+  let text = new URL(location.href).searchParams.get("q") || "";
   let lang = new URL(location.href).searchParams.get("lang") || ui.lang;
 
   $("input[name='q']").val(text);
@@ -16,9 +27,17 @@ function search(data) {
   }
 
   function slice(content, min, max) {
-    return content
-      .slice(min, max)
-      .replace(regexp, (match) => `<span class="bg-yellow">${match}</span>`);
+    let part = content.slice(min, max);
+    let match = part.match(regexp);
+    if (!match) {
+      return escapeHTML(part);
+    }
+    let end = match.index + match[0].length;
+    return [
+      escapeHTML(part.slice(0, match.index)),
+      `<span class="bg-yellow">${escapeHTML(match[0])}</span>`,
+      escapeHTML(part.slice(end)),
+    ].join("");
   }
   for (page of data) {
     let [title, content] = [null, null];
@@ -37,7 +56,11 @@ function search(data) {
     }
     try {
       if (page.content) {
-        page.content = $("<div/>").html(page.content).text();
+        // a separate document, so that images and scripts in the content are not loaded
+        page.content = new DOMParser().parseFromString(
+          page.content,
+          "text/html"
+        ).body.textContent;
         content = page.content.match(regexp);
       }
     } catch (e) {
@@ -45,7 +68,9 @@ function search(data) {
     }
     if (title || content) {
       let result = [
-        `<a href="${ui.baseurl}${page.url}?highlight=${text}">${page.title}</a>`,
+        `<a href="${ui.baseurl}${page.url}?highlight=${encodeURIComponent(
+          text
+        )}">${page.title}</a>`,
       ];
       if (content) {
         let [min, max] = [content.index - 100, content.index + 100];
@@ -103,11 +128,26 @@ function toggleCurrent(link) {
   closest.toggleClass("current");
 }
 
+function folderPage() {
+  // a folder without subpages shows the headings of its own page
+  $(".toctree li.toc > a")
+    .filter(function () {
+      return $(this).attr("href") === decodeURI(location.pathname);
+    })
+    .parent()
+    .filter(function () {
+      return $(this).find("> ul > li").length === 0;
+    })
+    .addClass("current");
+}
+
 function toc() {
   $(".toctree li.current")
     .append('<ul class="content-toc"></ul>')
     .html(function () {
-      let level = parseInt(this.dataset.level);
+      let level = parseInt(
+        this.dataset.level || this.className.replace(/.*level-(\d+).*/, "$1")
+      );
       let temp = 0;
       let stack = [$(this).find(".content-toc")];
 
@@ -177,23 +217,37 @@ function highlight() {
   let text = new URL(location.href).searchParams.get("highlight");
 
   if (text) {
+    let regexp;
+    try {
+      regexp = new RegExp(text, "im");
+    } catch (e) {
+      return debug(e.message);
+    }
     $(".markdown-body")
       .find("*")
       .each(function () {
-        try {
-          if (this.outerHTML.match(new RegExp(text, "im"))) {
-            $(this).addClass("search-result");
-            $(this).parentsUntil(".markdown-body").removeClass("search-result");
-          }
-        } catch (e) {
-          debug(e.message);
+        if (this.textContent.match(regexp)) {
+          $(this).addClass("search-result");
+          $(this).parentsUntil(".markdown-body").removeClass("search-result");
         }
       });
     // last node
     $(".search-result").each(function () {
-      $(this).html(function (i, html) {
-        return html.replace(text, `<span class="bg-yellow">${text}</span>`);
-      });
+      $(this)
+        .find("*")
+        .addBack()
+        .contents()
+        .filter(function () {
+          return this.nodeType === Node.TEXT_NODE;
+        })
+        .each(function () {
+          let match = this.data.match(regexp);
+          if (match && match[0]) {
+            let node = this.splitText(match.index);
+            node.splitText(match[0].length);
+            $(node).wrap('<span class="bg-yellow"></span>');
+          }
+        });
     });
     $(".search input").val(text);
   }
@@ -246,6 +300,7 @@ if (location.pathname == `${ui.baseurl}/search.html`) {
     .fail((xhr, message) => debug(message));
 }
 
+folderPage();
 toc();
 initialize(location.pathname);
 initialize(location.hash);
@@ -254,6 +309,7 @@ highlight();
 
 /* nested ul */
 $(".toc ul")
+  .has("li")
   .siblings("a")
   .each(function () {
     let link = $(this);

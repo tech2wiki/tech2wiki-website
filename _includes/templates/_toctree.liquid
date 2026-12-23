@@ -17,6 +17,8 @@
 <ul>
     {% comment %} list file {% endcomment %}
     {%- for item in workdir_files -%}
+        {% comment %} hide_children: true in the README.md of a folder hides its pages, except the open one {% endcomment %}
+        {%- if dir.hide_children and page.url != item.url -%}{%- continue -%}{%- endif -%}
         {%- assign level = item.dir | append: "temp" | replace_first: "/", "" | split: "/" | size | minus: 1 -%}
         {%- capture current -%}
             {%- if page.url == item.url %}current{% endif -%}

@@ -1,35 +1,70 @@
 ---
 sort: 510
 ---
-
 # Adding a key
 
-Does your Saab 9-3 have exactly one key? This is known to be risky, and can be expensive: If you lose the last key you must buy another TWICE with at least one programmed key, then worry about lock cylinders, etc. A Tech-2 is necessary to replace the TWICE.
+Do you only have one key for your SAAB? Then have a second one made in good time. Without a working key you can't program a new one. You then need another TWICE module with a matching key, and maybe also new locks.
 
-Even if you haven’t lost the only key, and just buy some new ones, you need the Tech-2 to add them to the car. Strictly speaking, one programs the car with a new list of keys, replacing the entire old list. One of the old keys must be present to begin (to prove you’re not a car thief), and all of the old and new keys must be present for this step. Any key not programmed into the car right now is forgotten and will no longer work to start the car. (It may open the doors, but that sets off the alarm.)
+These instructions are for the first 9-3. For the 9-3 Sport, see [Key management](/content/technical_procedures/saab/security/key_management.html). Read [Before you start](/content/technical_procedures/#before-you-start) first.
 
-## These instructions are for the OG 9-3 (98-02+03CV)
+## How does it work?
 
-eBay is a good source of used “remote keys” for this generation of 9-3, to get the “guts” (the remote transmitter, and transponder, with buttons). eEuroparts, among others, can sell you the shell, minus the guts, with the metal blade cut to the code for your VIN. Put those together, and you’re most of the way there. Ensure that all the keys you want to program have good batteries. For a used head it’s a bit hard to tell, since your car won’t pay any attention to it, so maybe replace it anyway. They take a CR1632. You’ll need a stout pin to unlatch the battery door on the back of the remote key head.
+You don't add one key to a list, but you make a completely new list. Every key that isn't present during programming is forgotten. It may still open the door, but it no longer starts the car, and opening the door with it sets off the alarm.
 
-## To program a new set of keys
+This is also useful if you have lost a key. After programming, the lost key can't start the car any more.
 
-### All keys must be present, including at least one that is already programmed to the car
+## Requirements
 
-* Identify the UNLOCK button on the remote-key head so you can find it by feel.
-* Connect the Tech-2 to the OBD-II port on the car.
-* Turn the headlights OFF.
-* Using one of the already-known keys, turn the ignition to ON so the Tech-2 can talk to the TWICE.
-* Power on the Tech-2. Hit ENTER when prompted.
-* Choose: Diagnostics / year / Saab 9-3 / Body / TWICE
-    (Wait while Tech-2 establishes communications with the module.)
-* Choose: Marry new keys (or words to this effect)
+*   SAAB 9-3 (9400), model year 1998 to 2002, or the convertible of 2003
+*   At least one key that already works with the car
+*   All other keys that you want to use, old and new
+*   Tech2. You don't need a CANdi module.
+*   A card with [SAAB software](/content/tech2_pcmcia/available_tech2_.bin-files/tech2_saab.html), for example version 148.000
 
-Follow the instructions on-screen. There are a couple of OK/NO pages, one of which is default EXIT. Then:
+## Preparing a new key
 
-* Watch the red SEAT BELT light on the dashboard.
-* On the key that is now in the ignition, hit the UNLOCK button once per second until the SEAT BELT light flashes. This may take up to 8 button pushes. If the light doesn’t flash, check the battery in the key, and start over.
-* Turn OFF the ignition.
-* If there are more keys: Insert the next key to be programmed, turn ON the ignition, and go to Step 2.
-* Confirm with OK that all keys are programmed.
-* Turn OFF and disconnect the Tech-2
+A key consists of two parts:
+
+| Part | Where do you get it? |
+| --- | --- |
+| The electronics: remote and transponder | A used "remote key" of the same generation, for example from eBay |
+| The housing with the metal blade | A parts supplier can cut it to the code that belongs to your VIN |
+
+1.  Put the electronics into the new housing.
+2.  Open the battery cover at the back of the key with a strong pin.
+3.  Insert a new battery, type CR1632. An empty battery is a common reason for a key that can't be programmed.
+4.  Check that the blade fits the door and the ignition lock.
+
+## Procedure
+
+Find the unlock button on the key by feel first, because you need it while the key is in the ignition.
+
+1.  Connect the Tech2 to the car and switch off the headlights.
+2.  Switch on the ignition with a key that already works.
+3.  Switch on the Tech2 and press `ENTER` on the title screen.
+4.  Select `Diagnostics`, the model year, `Saab 9-3`, `Body` and then `TWICE`. Wait until the Tech2 has contact.
+5.  Select `Marry new keys`, or an item with a similar name.
+6.  Follow the instructions on the screen. Read them carefully: on one of the pages, `EXIT` is the default choice.
+7.  Look at the red seat belt light on the dashboard.
+8.  Press the unlock button of the key in the ignition once per second, until the seat belt light flashes. This can take up to eight presses.
+9.  Switch off the ignition.
+10. Do you have another key? Insert it, switch on the ignition and go back to step 7.
+11. Confirm with `OK` when all keys are done.
+12. Switch off the Tech2 and disconnect it.
+
+## Checking the result
+
+Test every key separately:
+
+1.  Lock and unlock the car with the remote.
+2.  Open the driver's door with the metal blade.
+3.  Start the engine.
+
+## It doesn't work
+
+| Problem | What to check |
+| --- | --- |
+| The seat belt light doesn't flash | Replace the battery of that key and start again |
+| The remote works, but the engine doesn't start | The transponder is missing or doesn't work. It is a small separate part in the key. |
+| An old key no longer works | It wasn't present during programming. Repeat the procedure with all keys. |
+| The SID shows `Key not accepted` for every key | The TWICE may be faulty, see [Replacing TWICE](/content/technical_procedures/saab/security/replacing_twice.html) |

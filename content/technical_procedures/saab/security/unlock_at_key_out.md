@@ -1,31 +1,51 @@
 ---
 sort: 570
 ---
-
 # Unlock at key out
 
-## Enabling Doors & Trunk Unlock at Key out (Saab 9-3 2003-)
+With this function the car unlocks the doors and the boot when you take the key out of the ignition. This is useful for passengers in the back, and if you use [locking at drive off](/content/technical_procedures/saab/security/anti_carjacking.html).
 
-If you want your car to automatically unlock the doors and the trunk when you take out the key from the ignition lock, this function can be enabled with Tech2.
+Read [Before you start](/content/technical_procedures/#before-you-start) first.
 
-### Requirements
+## Requirements
 
-* SAAB 9-3 MY03 or newer
-* Tech2 with CANDi module
-* Security Access
-* SAAB 1XX.000 PCMCIA card
+*   SAAB 9-3 Sport (9440), model year 2003 or newer
+*   Tech2 with a [CANdi module](/content/tech2/tech2_using/connecting_to_vehicle.html#candi)
+*   A card with [SAAB software](/content/tech2_pcmcia/available_tech2_.bin-files/tech2_saab.html), for example version 148.000
+*   [Security access](/content/technical_procedures/saab/security_access.html), which you get with TIS2000 or GlobalTIS
 
-### Preparations
+## Procedure
 
-To activate this function you will need security access which can be downloaded from TIS (TIS2000 or GlobalTIS).
+1.  Connect the Tech2 to the car and switch on the ignition.
+2.  Select `F0`: Diagnostics.
+3.  Select the model year.
+4.  Select `Saab 9-3 Sport (9440)`.
+5.  Select `F4`: All.
+6.  Select `F5`: Most Common Adjustments.
+7.  Select `Doors & Trunk Unlock at Key out`.
+8.  Look at `Current Setting` and write it down.
+9.  Press `Change/Scroll` until the desired setting is `Yes`. If the current setting is already `Yes`, the function is on.
+10. Press `OK` to program the new setting.
 
-### Procedure
+## Checking the result
 
-* Select `F0`: Diagnostics
-* Select Model Year
-* Select `Saab 9-3 Sport (9440)`
-* Select `F4`: All
-* Select `F5`: Most Common Adjustments
-* Select `Doors & Trunk Unlock at Key out`
-* Press Change/Scroll to change the desired setting to `Yes` (If `Current Setting` says `Yes` you already have the function enabled).
-* Press `OK` to program the new setting.
+1.  Sit in the car, close the doors and lock them with the button in the car.
+2.  Switch on the ignition, switch it off again and take out the key.
+3.  All doors and the boot are now unlocked.
+
+## Undoing the change
+
+Follow the same steps and choose the setting you wrote down. You may need security access again.
+
+## It doesn't work
+
+| Problem | What to check |
+| --- | --- |
+| The Tech2 asks for security access | Get it first, see [Security access](/content/technical_procedures/saab/security_access.html). If you already had it, it may have expired. |
+| The Tech2 can't communicate with the car | Is the CANdi module connected, and is the ignition on? See [No communication with the car](/content/tech2/tech2_using/connecting_to_vehicle.html#no-communication-with-the-car). |
+| A menu item is missing | Did you choose the right model year and type? The software on the card may also be too old for your car. |
+| The setting is saved, but nothing changes | Turn the ignition off, take out the key and wait a moment. Then switch the ignition on again. Read the trouble codes if it still does not work. |
+
+## Good to know
+
+The doors are unlocked as soon as you take out the key, even if you want to stay in the car for a while. Lock them with the button if you don't want that.

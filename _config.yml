@@ -1,5 +1,5 @@
 title: TECH2WIKI.COM
-#description: 
+description: Guides for the GM Tech2 scanner
 repo: https://github.com/tech2wiki/tech2wiki-website/
 url: https://tech2wiki.com
 #baseurl: /tech2wiki-website
@@ -18,6 +18,9 @@ url: https://tech2wiki.com
 #   dist: false
 #   shortcodes: true
 
+# only rebuild changed pages, for a faster local preview
+incremental: true
+
 readme_index:
   with_frontmatter: true
 
@@ -30,12 +33,9 @@ exclude:
   - Makefile
   - CNAME
   - LICENSE
-  - update.sh
   - Gemfile
   - Gemfile.lock
-  - requirements.txt
   - node_modules
   - package.json
   - package-lock.json
   - webpack.config.js
-  - jekyll-rtd-theme.gemspec

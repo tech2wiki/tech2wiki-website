@@ -1,20 +1,20 @@
 ---
 sort: 500
 ---
-# VDI module malfunctioning
+# VCI module malfunctioning
  Some Tech2 devices may fail by randomly not connecting to the vehicle. The Tech2 would display `No communications with vehicle` `Check Diagnostic Link Connector`. This could be a sign of a malfunctioning VCI module.
 
 It appears that not all VCI modules are manufactured on the same quality level. 
 
-[![](faulty_vci_vcifail1_thumb.jpg)](faulty_vci_vcifail1.jpg)
+[![Tech2 screen reading: No Communications with Vehicle, Check Diagnostic Link Connector, Check Ignition](faulty_vci_vcifail1_thumb.jpg)](faulty_vci_vcifail1.jpg)
 
 This Tech2 has a faulty VCI module. 
 
-[![](faulty_vci_vcifail2_thumb.jpg)](faulty_vci_vcifail2.jpg)
+[![Self test results with several VCI tests marked Fail](faulty_vci_vcifail2_thumb.jpg)](faulty_vci_vcifail2.jpg)
 
 While running a self test a similar result may appear.
 
-## VDI modules differences
+## VCI module differences
 
 It appears that two different VCI modules are manufactured and sold.
 
@@ -27,21 +27,21 @@ It appears that two different VCI modules are manufactured and sold.
 
 The good module is depicted as the left module.
 
-[![](faulty_vci_vcidiff1_thumb.jpg)](faulty_vci_vcidiff1.jpg)
+[![Front of the good VCI module, left, and the bad one, right](faulty_vci_vcidiff1_thumb.jpg)](faulty_vci_vcidiff1.jpg)
 
-[![](faulty_vci_vcidiff2_thumb.jpg)](faulty_vci_vcidiff2.jpg)
+[![Back of the good VCI module, left, and the bad one, right](faulty_vci_vcidiff2_thumb.jpg)](faulty_vci_vcidiff2.jpg)
 
 Note the good VCI has the QCI number stamped on the top of the case.
 
-[![](faulty_vci_vcidiff3_thumb.jpg)](faulty_vci_vcidiff3.jpg)
+[![Opened VCI modules side by side, with red jumper wires on the bad one, right](faulty_vci_vcidiff3_thumb.jpg)](faulty_vci_vcidiff3.jpg)
 
-[![](faulty_vci_vcidiff4_thumb.jpg)](faulty_vci_vcidiff4.jpg)
+[![Circuit board of the bad VCI module with red jumper wires](faulty_vci_vcidiff4_thumb.jpg)](faulty_vci_vcidiff4.jpg)
 
 Note the bad VCI has the bed jumper wires on the chip, among the lower quality solder joints
 
-[![](faulty_vci_vcidiff5_thumb.jpg)](faulty_vci_vcidiff5.jpg)
+[![Underside of the good VCI circuit board, left, and the bad one, right](faulty_vci_vcidiff5_thumb.jpg)](faulty_vci_vcidiff5.jpg)
 
-[![](faulty_vci_vcidiff5_thumb.jpg)](faulty_vci_vcidiff5.jpg)
+[![Close-up of the underside of the good VCI circuit board](faulty_vci_vcidiff6_thumb.jpg)](faulty_vci_.jpg)
 
 Note these components are also give-a-ways to see the better manufactured board.
 

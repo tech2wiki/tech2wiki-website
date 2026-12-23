@@ -28,15 +28,15 @@ Connect your Tech2 with a serial cable to a serial port on your computer.
 
 Start `Card_writer.exe`
 
-![](write_card_writer_01.webp)
+![Tech2 Card Writer main window](write_card_writer_01.webp)
 
 Select the designated COM port which connects to the Tech2.
 
-![](write_card_writer_02.webp)
+![Tech2 Card Writer with the list of COM ports open](write_card_writer_02.webp)
 
 Select the binary file you wish to write to the PCMCIA card inserted into the Tech2.
 
-![](write_card_writer_03.webp)
+![File dialog with a SAAB .bin file selected](write_card_writer_03.webp)
 
 Power up the Tech2 and wait for it to boot to the welcome screen before you click Open.
 
@@ -44,17 +44,17 @@ _Note:_ Starting this operation overwrites the content of the PCMCIA card!
 
 Start the process and wait for several minutes to complete the clearance of the flash memory.
 
-![](write_card_writer_04.webp)
+![Tech2 Card Writer clearing the flash memory](write_card_writer_04.webp)
 
 The Tech2 display will now show a similar screen:
 
-![](write_card_writer_05.webp)
+![Tech2 screen showing Download Mode, RS232 Connection](write_card_writer_05.webp)
 
 The writing process takes around 15 minutes for a 32MB card.
 
 After processing the .BIN file from your computer to the Tech2 the Tech2 Card Writer software will report the status.
 
-![](write_card_writer_06.webp)
+![Message: Successfully.](write_card_writer_06.webp)
 
 
 
