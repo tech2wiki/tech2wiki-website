@@ -12,7 +12,6 @@ help:
 	@echo "    clean     Clean the workspace"
 	@echo "    dist      Build the theme css and script"
 	@echo "    status    Display status before push"
-	@echo "    theme     Make theme as gem and install"
 	@echo "    build     Build the test site"
 	@echo "    server    Make a livereload jekyll server to development"
 	@echo "    checkout  Reset the theme minified css and script to last commit"
@@ -41,11 +40,6 @@ dist: format clean
 
 status: format clean checkout
 	@git status
-
-theme: dist
-	@gem uninstall ${ALIAS}
-	@gem build *.gemspec
-	@gem install *.gem && rm -f *.gem
 
 build: dist
 	@${DEBUG} bundle exec jekyll build --safe --profile

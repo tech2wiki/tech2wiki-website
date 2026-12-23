@@ -35,7 +35,7 @@ On the start screen of TIS2000, click on `Software Download`.
 
 __Note:__ The start screen of TIS2000 may look different depending on the version you are running.
 
-![](write_tis2000_01.webp)
+![TIS2000 start screen with Software Download marked](write_tis2000_01.webp)
 
 In the next step you will be prompted to select the diagnostic tool and update mode you want to use. For update mode you have two options to choose between;
 
@@ -46,34 +46,34 @@ In the next step you will be prompted to select the diagnostic tool and update m
 
 Select `Custom` and press `Next`.
 
-![](write_tis2000_02.webp)
+![Select Diagnostic Tool window with the Custom update mode marked](write_tis2000_02.webp)
 
 Now you will see the software versions available in your installed version of TIS2000. To see the available languages, expand (+) the folder of a software version.
 
-![](write_tis2000_03.webp)
+![Select the Applications window listing the available software versions](write_tis2000_03.webp)
 
 Mark the software version and language you wish to write to your PCMCIA card and then press `Select`. The software version you have chosen will now be displayed on the right side of the Software Download window. When the selected version and language is the one you wish to write to the PCMCIA card, press `Download >`.
 
-![](write_tis2000_04.webp)
+![Select the Applications window with an English version selected](write_tis2000_04.webp)
 
 TIS2000 will establish communication with Tech2 and read the content of the PCMCIA card inserted to it.
 
-![](write_tis2000_05.webp)
+![Message: Please wait! Reading content of Diagnostic Tool.](write_tis2000_05.webp)
 
 TIS2000 will now start to erase the content on the PCMCIA card.
 
-![](write_tis2000_06.webp)
+![TIS2000 erase progress](write_tis2000_06.webp)
 
 During the process the Tech2 will show the following screen:
 
-![](write_tis2000_07.webp)
+![Tech2 screen showing Download Mode, RS232 Connection](write_tis2000_07.webp)
 
 When the erasing process is finished, TIS2000 will start to download/write the new software to the PCMCIA card.
 
-![](write_tis2000_08.webp)
+![TIS2000 download progress after the erase has finished](write_tis2000_08.webp)
 
 When the downloading/writing process is finished you will see the following screen:
 
-![](write_tis2000_09.webp)
+![Download Finished window listing the installed software](write_tis2000_09.webp)
 
 The new software is now written to your PCMCIA card. Click `Close` and disconnect the Tech2 from your computer.

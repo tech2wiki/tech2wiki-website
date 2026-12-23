@@ -1,0 +1,18 @@
+{%- comment -%} Visitor statistics, see content/contributing_to_tech2wiki/privacy.md. Local previews are not counted. {%- endcomment -%}
+<script data-goatcounter="https://tech2wiki.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+{%- comment -%} Also count clicks on downloads, such as the .bin files {%- endcomment -%}
+<script>
+    (function () {
+        function download(event) {
+            var link = event.target.closest ? event.target.closest("a[href]") : null;
+            if (!link || !window.goatcounter || !goatcounter.count) return;
+            if (event.type === "auxclick" && event.button !== 1) return;
+            var file = link.pathname.split("/").pop();
+            if (!/\.(zip|bin|pdf)$/i.test(file)) return;
+            goatcounter.count({ path: "download-" + decodeURIComponent(file), title: "Download " + decodeURIComponent(file), event: true });
+        }
+        document.addEventListener("click", download);
+        document.addEventListener("auxclick", download);
+    })();
+</script>

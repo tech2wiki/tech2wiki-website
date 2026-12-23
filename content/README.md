@@ -3,45 +3,58 @@ sort: 1
 ---
 # What is a Tech2?
 
-The Tech2 is a scanning device which is able to let you deep dive into the internals of the various systems in your vehicle. While generic scanners can show and decode error codes, the Tech2 has the ability to get into the details of the error. Also the Tech2 is able to set brand/type specific settings. The Tech2 is not a engine tuning tool but is able to give you good insights on the status of the car. 
+The Tech2 is a handheld diagnostic scanner for cars of General Motors brands, such as SAAB, Opel, Vauxhall, Holden, Chevrolet and Cadillac. Garages of these brands used it for years as their standard tool.
 
-Vetronix made the Tech1. The original GM Tech2 was made by Hewlett Packard and used Vetronix software. Vetronix purchased the Tech2 manufacturing rights from HP. In 2003, Vetronix was acquired by ETAS, a supplier of standardized development and diagnostic tools for electronic control units. In 2006, the Vetronix Aftermarket division merged with Bosch Automotive Aftermarket, responsible for supply, sales and logistics of automotive parts for service of the vehicle. So today the Tech2 is ‘made’ by Bosch.
+## What can it do?
 
-There a two major Tech2 line setups:
+A simple OBD-II scanner reads trouble codes of the engine. The Tech2 goes much further:
 
-Tech2
-*   Hardware scanner
-    *   Tech2 device
-    *   Tech Line PC
+*   __Read trouble codes__ of almost all control modules, not only the engine
+*   __Show live data__, also as a graph, and save it to look at later
+*   __Test parts__, for example by switching on a fan, lamp or valve
+*   __Change settings__, such as the central locking, the lights or the tyre size
+*   __Program__ keys and, together with a computer, control modules
 
-Tech2Win
-*   Software scanner
-    *   T2W cable
-    *   Tech Line PC
-    *   Tech2WIN software
+This is useful for a second-hand part too. The radio of a SAAB, for example, is linked to the car. The Tech2 can release it before you remove it, so that it works in another car.
 
-## Tech2 
+## What can't it do?
 
-AD 400 Tech2 Scan tool
+*   It isn't a tuning tool. You can't use it to give the engine more power.
+*   It doesn't work with every car. The brand and model must be on the memory card.
+*   It doesn't work with the newest models. For these, GM uses a computer with GDS2 and an MDI interface.
+*   It shows where a problem is, but not always which part is faulty. You still have to look for the cause.
 
-The ‘Daddy’ of all special SAAB tools, however, is the AD 400 Tech2 Scan tool. In effect, this is a hand held computer which uses PCMCIA cards onto which software is loaded for the appropriate GM family model \(SAAB, Vauxhall, Suzuki etc\). The scan tool is connected to the vehicle via the On Board Diagnostic \(OBD\) or CANBUS \(controller area network bus\) socket and draws power from the car.
+## Which cars?
 
-It is hard to work on SAAB cars regularly without access to a Tech2 scan tool because the engine management systems have evolved since the days of the early 9000. Then, turning on the ignition and waiting for the management light to flash a certain number of times gave technicians a good idea what was wrong.
+The available software covers cars from the late 1980s to about 2014, depending on the brand. See the [available .bin files](/content/tech2_pcmcia/available_tech2_.bin-files/) for the brands and years. Newer cars with a CAN bus also need a [CANdi module](/content/tech2/tech2_using/connecting_to_vehicle.html#candi).
 
-Now, cars like the 9-5 have two interconnected bus systems: iBus and pBus. The iBus is basically concerned with instrumentation while the pBus related to the power unit, monitoring the engine and transmission. Sensors on the pBus are interrogated all the time by the Trionic management system and if an unexpected value is returned or no signal is received, a diagnostic trouble code \(DTC\) is triggered.
+## How does it work?
 
-The Tech2 can retrieve DTCs: example P1805 and they can be looked up with the Workshop Information System \(WIS\) in the case of 9-5s or with later 9-3s, it pays to have the Tech2 connected directly to a laptop, so the fault can be read directly by WIS.
+You connect the Tech2 with a cable to the diagnostic connector of the car. The software is on a removable [memory card](/content/tech2_pcmcia/), so you can use the same Tech2 for several brands by changing the card.
 
-In addition to being able to retrieve and clear DTCs, a Tech2 can also be used to reset service messages, alter locking logic, recalibrate the speedometer \(when 16“ wheels are changed to 17” or vice versa\), clone security chips for keys or update engine management software. A common need for a Tech2 arises when a SAAB is being dismantled – it is pointless recovering the radio/cd/cassette head unit unless it has been divorced from the car it was originally fitted to. Head units are married to individual cars and cannot be unlocked or decoded after they have been removed. A Tech2 is required, of course, to marry a unit that has been divorced from another car to a different vehicle. Be advised that a Tech2 kit with extras and software will cost around £3000 – for this reason, dealers will habitually charge owners for reading or clearing fault codes.
+For some jobs you also need a computer with the [Techline software](/content/techline/), for example to put other software on the card or to get [security access](/content/technical_procedures/saab/security_access.html) for a SAAB.
 
-If you decide you cannot undertake a specific job on your SAAB without using special tools, you need to consider whether it isn’t more prudent to engage a SAAB specialist to carry out the job for you. This is because the tools are fairly pricey and are unlikely to be held in the UK \(special order\). Suppliers advise us that there is likely to be a long lead time for tools because there is no way to escape expensive carriage costs and the only sensible way to go is to place a consolidated order for a number of tools.
+## Tech2 or Tech2Win?
 
-_Source: [SeriousSAAB](http://www.serioussaab.co.uk/articles_pages/special.html)_
+There are two versions:
 
-## Tech2Win
+| | What is it? | What do you need? |
+| --- | --- | --- |
+| [Tech2](/content/tech2/) | The handheld scanner | The Tech2 with a cable, adapter and memory card |
+| [Tech2Win](/content/tech2win/) | The same software on a Windows computer | A laptop and an interface, such as the GM MDI |
 
-Tech2Win is a PC program that executes Tech2 software on a Windows PC. Tech2Win communicates with a vehicle through a vehicle communication interface (VCI), using the MDI or an ISO 22900 PDU API compliant device.
+## History
 
-Almost all vehicle systems supported by Tech2 will also work with the Tech2Win. The same software downloaded and executed on Tech2 will also run on Tech2Win. For that reason, the TIS2Web communication procedures used for Tech2 are also applicable for Tech2Win.
+*   __1996__: GM introduces the Tech2 as the successor to the Tech 1 of Vetronix. The first units are made by Hewlett Packard, with software from Vetronix. Vetronix later takes over the production.
+*   __2003__: Vetronix becomes part of ETAS, a supplier of tools for electronic control units.
+*   __2006__: the Vetronix division for garages merges with Bosch. Later units therefore have the name Bosch.
 
-Source: [blog on bd2tool.com](https://www.obd2tool.com/blog/2019/10/29/what-is-tech2win-and-tech2win-software-car-list/)
+You will still find all three names on devices and in manuals. For the user there is hardly any difference.
+
+## Where to start?
+
+*   Do you have a Tech2? Go to [Using the Tech2](/content/tech2/tech2_using/).
+*   Do you want to buy one? Read the [buyer's guide](/content/tech2_buyers-guide/).
+*   Do you want to change something on your car? Look at the [technical procedures](/content/technical_procedures/).
+
+Further reading: [SeriousSAAB about special SAAB tools](http://www.serioussaab.co.uk/articles_pages/special.html)

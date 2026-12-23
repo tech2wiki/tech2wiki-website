@@ -3,7 +3,9 @@ sort: 300
 ---
 # Configuration details
 
-Example:
+A configuration is a small text file with the extension `.conf`. You can open and change it with Notepad. This page shows what is in it.
+
+## Example
 
     @ 1.1
     ;
@@ -24,6 +26,33 @@ Example:
     -KP R
     -KPBKC FFFFFF
 
-The configuration file for the Tech2Win is stored by default in the `C:\Users\Public\General Motors\Tech2Win\config` folder.
+## What the lines mean
 
-The content of a Tech2Win configuration shows `%Tech2WinUserData%`, an application-specific variable, pointing as default to `C:\User\Public`.
+GM doesn't explain these settings in the user guide. The explanations below are based on the names, the values and a comparison of the files on this wiki. Settings that aren't in the table are the same in all these files, and we don't know what they do.
+
+| Line | Probable meaning |
+| --- | --- |
+| `;` at the beginning | The line is a comment or is switched off |
+| `-P0` | The .bin file for the first card slot |
+| `-C` | Number of the COM port, switched off in the example |
+| `-L` | Language, switched off in the example |
+| `-CB` | Background colour of the screen, here blue |
+| `-CT` | Colour of the text, here white |
+| `-KPBKC` | Background colour of the keypad, here white |
+
+The colours are hexadecimal, with two characters each for red, green and blue. `0000FF` is blue and `FFFFFF` is white.
+
+`%Tech2WinUserData%` is a variable of Tech2Win for the folder `C:\Users\Public`.
+
+## Using another .bin file
+
+In the files on this wiki, only the `-P0` line differs. To use another .bin file:
+
+1.  Copy an existing `.conf` file in the `config` folder and give the copy a clear name.
+2.  Open the copy with Notepad.
+3.  Change the file name at the end of the `-P0` line.
+4.  Save the file and start Tech2Win.
+
+Leave the other lines as they are. If Tech2Win doesn't start, delete the copy and use one of the original configurations.
+
+Do you know what one of the other settings does? [Tell us on GitHub]({{ site.repo }}issues).

@@ -1,76 +1,86 @@
 ---
 sort: 500
 ---
-# Structure of the articles
+# Adding a new page
 
-For a logical overview of the articles a structure needs to be defined.
+Each page is a text file that ends in `.md`. The menu and the lists on the website are made automatically from these files, so you don't have to change them yourself.
 
-## File and folder structure
-* folder_named_as_topic
-    * README.md
-    * first_topic.md
+## Step 1: choose a folder
 
-Folder and filenames are set in lowercase except for the README.md.
+| Subject | Folder in `content` |
+| --- | --- |
+| The Tech2 itself, its parts, use and faults | `tech2` |
+| Memory cards and .bin files | `tech2_pcmcia` |
+| Tech2Win | `tech2win` |
+| TIS2000, GlobalTIS and the computer | `techline` |
+| Changing something on a car | `technical_procedures`, in the folder of the brand |
+| Buying a Tech2 | `tech2_buyers-guide` |
+| Manuals, photos and videos | `media_archive` |
+| Working on this wiki | `contributing_to_tech2wiki` |
 
-## README.md
+Are you not sure? [Ask on GitHub]({{ site.repo }}issues).
 
-This file describes the content of the folder and first \# in the article denotes the header in the actual menu.
+## Step 2: create the file
 
-## Sorting
+Give the file a short name that describes the subject. Use lowercase letters, numbers and underscores, and no spaces: `rear_fog_lights.md`.
 
-Sorting is based on the `sort:x` (where `x` is the index number) paragraph at the top of the .md files. The lowest value is set to 100 with a default increase of 100, allowing allows insertion of articles easily without necessarily changing the complete numbering of the topics.
+Write about one subject per page. This makes it easier to find with the search.
+
+## Step 3: fill in the top of the file
+
+Every page starts like this:
 
 ```
 ---
+sort: 300
+---
+# Rear fog lights
 
-sort: 400
+Here comes your text.
+```
 
+| Line | Meaning |
+| --- | --- |
+| `sort: 300` | The place in the menu. The lowest number is at the top. |
+| `# Rear fog lights` | The title of the page. This is also the name in the menu. Use one `#` only once per page. |
+| `## Requirements` | A heading within the page. You can use as many as you need. |
+
+Look at the numbers of the other pages in the folder. We leave a space of 100 between them, so that you can put a page in between: between 200 and 300, choose 250.
+
+Now write your page. See [How we write](/content/contributing_to_tech2wiki/technical_writing.html) for tips.
+
+## Do you need a new folder?
+
+Only make a folder if there are several pages about the same subject. A folder looks like this:
+
+```
+rear_lights/
+    README.md
+    rear_fog_lights.md
+    rear_fog_lights_01.jpg
+```
+
+The `README.md` is the first page of the folder. Write a short introduction in it. Its title is the name of the folder in the menu. Every folder needs this file.
+
+This line in the `README.md` shows a list of all pages in the folder:
+
+```
+{% raw %}{% include list.liquid all=true %}{% endraw %}
+```
+
+## Is the menu getting too long?
+
+For a folder with many small pages, add `hide_children: true` to its `README.md`:
+
+```
+---
+sort: 300
+hide_children: true
 ---
 ```
 
-## Search functionality
+The pages are then left out of the lists and the menu. Link to them in the text instead. The [Tech2 shortcuts](/content/tech2/tech2_using/tech2_shortcuts/) are an example.
 
-Creating separate .MD per topic results in a better search result as this is based on the .md files. 
+## Do you want to move or rename a page?
 
-## Article index
-
-The following chapters are used;
-
-*   Tech2
-    *   Tech2 overview
-    *   Tech2 kit
-    *   Tech2 sub-components
-    *   Tech2 adapters and accessories
-    *   Tech2 power supplies and cables
-    *   Tech2 PCMCIA kit
-*   Using the Tech2
-    *   Working with the Tech2
-*   Tech2Win
-    *   Tech2Win overview
-*   Working with Tech2Win
-*   Techline terminal
-    *   Techline software
-    *   How to install GlobalTIS
-*   Which .bin-files are available
-    *   Cadillac
-    *   GM NAO
-    *   Holden
-    *   Isuzu
-    *   Opel GT / Chevrolet / HHR
-    *   Opel / Vauxhall
-    *   SAAB NAO
-    *   SAAB
-    *   Suzuki
-    *   Tech2Win
-*   Tech2 media archive
-    *   Youtube links
-    *   Tech2 PDF Documents
-    *   Tech2 Image library
-*   Contributing to TECH2WIKI.COM
-    *   Cloning the repo
-    *   Repository file structure
-    *   Technical Writing
-    *   Structure of the articles
-    *   Adding images to the articles
-    *   Virtual meeting room
-    *   To-do list
+Its address then changes, and links from other websites stop working. Only do this if it is really necessary, and also change the links in the wiki itself.

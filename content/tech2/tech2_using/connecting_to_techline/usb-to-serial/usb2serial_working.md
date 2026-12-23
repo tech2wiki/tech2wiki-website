@@ -3,6 +3,8 @@ sort: 100
 ---
 # Working
 
+These adapters work with the Tech2 according to the users who tested them. The links go to the websites of the manufacturers and may have changed since then.
+
 | Manufacturer | Model | Chipset | Driver | Status |
 | --- | --- | --- | --- | --- |
 | [Tripp Lite](http://www.tripplite.com/) | [USA-19HS](https://www.tripplite.com/keyspan-high-speed-usb-to-serial-adapter~USA19HS/)	| [Texas Instruments/TI](https://www.ti.com/) | [USA-19HS](https://www.tripplite.com/support/USA19HS) | GM/Bosch recommended device |
@@ -16,3 +18,7 @@ sort: 100
 | [Aten](https://www.aten.com/) | [UC232A](https://assets.aten.com/product/manual/uc232a-uc232a1_um_w_2019-12-11.pdf) | [PL-2303](http://www.prolific.com.tw/US/ShowProduct.aspx?p_id=225&pcid=41) | [PL-2303](http://www.prolific.com.tw/US/ShowProduct.aspx?p_id=225&pcid=41) | Working 100% [Tested on VMware] |
 | [24hshop](http://www.24hshop.no/) | [USB to RS232 Adapter](https://www.24hshop.no/datatilbehor/usb-datatilbehor/adaptere-til-usb/usb-til-rs232-adapter?gclid=Cj0KCQjw59n8BRD2ARIsAAmgPmKN41GR-vkY_Rt_gw1AwBOccqxt4DDqYSI8x1r7pc-FSvZIS5pYdpoaAvR1EALw_wcB) | - | - | Working 100% [Tested on VMware] |
 | [Moxa](https://www.moxa.com/en) | [UPORT 1110](https://www.moxa.com/en/products/industrial-edge-connectivity/usb-to-serial-converters-usb-hubs/usb-to-serial-converters/uport-1100-series) | [Texas Instruments/TI](https://www.ti.com/) | [UPORT 1110](https://www.moxa.com/en/products/industrial-edge-connectivity/usb-to-serial-converters-usb-hubs/usb-to-serial-converters/uport-1100-series#resources) | Working 100% |
+
+The adapters marked "Tested on VMware" were used in a virtual machine.
+
+Does your adapter have one of these chips, but is it not in the list? Then it will probably work, but this isn't certain. [Share your result](/content/tech2/tech2_using/connecting_to_techline/usb-to-serial/#adding-your-adapter).

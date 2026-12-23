@@ -52,7 +52,7 @@ Tested: Windows 10 20H2 (OS Buils 19042.631), 64-bit
 
 ### Step 1
 
-[![](tech2win_install_2.302_01_t.jpg)](tech2win_install_2.302_01.png){:target="_blank"}
+[![Tech2Win setup, welcome screen](tech2win_install_2.302_01_t.jpg)](tech2win_install_2.302_01.png){:target="_blank"}
 
 Run the `Tech2Win v2.302.msi` and choose `Next` to continue.
 
@@ -60,7 +60,7 @@ Run the `Tech2Win v2.302.msi` and choose `Next` to continue.
 
 ### Step 2
 
-[![](tech2win_install_2.302_02_t.jpg)](tech2win_install_2.302_02.png){:target="_blank"}
+[![Tech2Win setup, license agreement](tech2win_install_2.302_02_t.jpg)](tech2win_install_2.302_02.png){:target="_blank"}
 
 Read the license agreement carefully, select `I accept the terms in the License Agreement` and click `Next`.
 
@@ -68,7 +68,7 @@ Read the license agreement carefully, select `I accept the terms in the License 
 
 ### Step 3
 
-[![](tech2win_install_2.302_03_t.jpg)](tech2win_install_2.302_03.png){:target="_blank"}
+[![Tech2Win setup, destination folder](tech2win_install_2.302_03_t.jpg)](tech2win_install_2.302_03.png){:target="_blank"}
 
 If you like you can alter the installation destination and click `Next`.
 
@@ -76,7 +76,7 @@ If you like you can alter the installation destination and click `Next`.
 
 ### Step 4
 
-[![](tech2win_install_2.302_04_t.jpg)](tech2win_install_2.302_04.png){:target="_blank"}
+[![Tech2Win setup, ready to install](tech2win_install_2.302_04_t.jpg)](tech2win_install_2.302_04.png){:target="_blank"}
 
 Ready to install? Click `Next`.
 
@@ -84,7 +84,7 @@ Ready to install? Click `Next`.
 
 ### Step 5
 
-[![](tech2win_install_2.302_05_t.jpg)](tech2win_install_2.302_05.png){:target="_blank"}
+[![User Account Control prompt for the Tech2Win installer](tech2win_install_2.302_05_t.jpg)](tech2win_install_2.302_05.png){:target="_blank"}
 
 When the "User Account Control"-functionality is enabled; click `Yes`.
 
@@ -92,7 +92,7 @@ When the "User Account Control"-functionality is enabled; click `Yes`.
 
 ### Step 6
 
-[![](tech2win_install_2.302_06_t.jpg)](tech2win_install_2.302_06.png){:target="_blank"}
+[![Windows Security prompt for the ELTIMA virtual com port driver](tech2win_install_2.302_06_t.jpg)](tech2win_install_2.302_06.png){:target="_blank"}
 
 Install the virtual com port driver from ELTIMA software by hitting `Install`
 
@@ -100,6 +100,6 @@ Install the virtual com port driver from ELTIMA software by hitting `Install`
 
 ### Step 7
 
-[![](tech2win_install_2.302_07_t.jpg)](tech2win_install_2.302_07.png){:target="_blank"}
+[![Tech2Win setup, completed](tech2win_install_2.302_07_t.jpg)](tech2win_install_2.302_07.png){:target="_blank"}
 
 Completed the Tech2Win setup wizard.

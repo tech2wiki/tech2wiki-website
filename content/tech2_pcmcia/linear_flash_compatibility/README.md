@@ -1,23 +1,38 @@
 ---
 sort: 100
 ---
-
 # Card compatibility
 
-Tech2 can __only__ use [linear flash](https://en.wikipedia.org/wiki/Linear_Flash) PCMCIA cards.
-
-Linear Flash is a PC card flash memory format now used primarily in Cisco routers. Linear Flash requires no battery support, unlike somewhat faster SRAM, and features read/write speeds much faster than similar, less expensive ATA-type cards (which include Compact Flash and Memory Stick.) Like an SRAM, Linear Flash supports execute in place (XIP) applications in mobile PC and embedded equipment.
-
-Linear Flash can also be read and written to by laptops and desktops with PC card slots, and is somewhat popular for sensitive data storage because the media is non-volatile and does not degrade over time. However, large-scale storage is impracatical using Linear Flash because of small card sizes (typically under 40 megabytes) and prohibitive costs; megabyte-for-megabyte, Linear Flash cards are often dozens of times more expensive than ATA cards.
-
-Combined with file management software, such as Flash Translation Layer (FTL) or M-Systems TrueFFS Flash File System, the Linear Flash cards provide removable disk emulation.
-
-As PCMCIA card, Linear Flash card should have a CIS (Card Information Structure). However, a lot of memory cards do not have a CIS.
-
-Linear Flash cards begin to develop bad blocks after about 100,000 read/write cycles and thus are of dubious value on the second-hand market.
-
-Linear Flash cards were also the primary method of data storage for Apple's Newton MessagePad 100 series and 2000 series PDAs, for some early Magic Cap, PocketPC and Windows CE PDAs, musical synthesizers and for many telecom devices.
-
-Major manufacturers of Linear Flash cards are [Pretec](http://www.pretec.com) , [Smart](http://www.smartm.com) and [MagicRAM](http://www.magicram.com). Intel, which championed the adoption of the Linear Flash format, also manufactured cards.
+The Tech2 only works with PCMCIA cards that have __linear flash__ memory. This page explains what that means and how to recognise such a card.
 
 {% include list.liquid all=true %}
+
+## What is linear flash?
+
+There are several kinds of memory cards with the same shape:
+
+| Kind | Used for | Works in the Tech2 |
+| --- | --- | --- |
+| Linear flash | Routers, industrial equipment and the Tech2 | Yes |
+| ATA flash | Storage for laptops and cameras | No |
+| CompactFlash in a PCMCIA adapter | The same as ATA flash | No |
+| SRAM | Older equipment. Has a battery that keeps the data. | No |
+
+The Tech2 reads its program directly from the card, as if it were its own memory. Linear flash makes this possible. An ATA card behaves like a small hard disk, and the Tech2 can't handle that.
+
+## Recognising a linear flash card
+
+*   The label or description says "linear flash" or "flash memory card", and not "ATA".
+*   The size is small. Most cards are 40 MB or less. A card of 128 MB or more is almost certainly not linear flash.
+*   Windows doesn't show it as a drive with files. You need special software to read or write it.
+*   The type number is the most reliable. Look it up on the website of the maker.
+
+## Before you buy
+
+*   Choose a card of 32 MB and 5 volts. See [Linear flash cards](/content/tech2_pcmcia/linear_flash_compatibility/linear_flash_cards.html).
+*   These cards are hardly made any more, so most of them are used. They can be rewritten many times, but not endlessly.
+*   Cards for Cisco routers are often linear flash too. Whether a particular one works in the Tech2 differs, so ask the seller if you can return it.
+
+Some cards contain information about themselves, the Card Information Structure (CIS). Many linear flash cards don't have this. The computer then doesn't recognise the card by itself, but that doesn't mean it is faulty.
+
+More information: [Linear Flash on Wikipedia](https://en.wikipedia.org/wiki/Linear_Flash)

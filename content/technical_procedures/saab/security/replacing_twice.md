@@ -4,6 +4,31 @@ sort: 570
 
 # Replacing TWICE
 
+The TWICE is the control module for the alarm, the immobiliser and the central locking. If it fails, the engine doesn't start and the doors no longer respond to the remote. This page describes how a SAAB owner replaced his faulty module with a used one.
+
+Read [Before you start](/content/technical_procedures/#before-you-start) first.
+
+## Overview
+
+| Step | What you do | Tech2 needed |
+| --- | --- | --- |
+| 1 | [Read the trouble codes](#preparations) to be sure that it is the TWICE | Yes |
+| 2 | [Check the fuses](#check-fuses) | No |
+| 3 | [Replace the module](#replacing-the-twice-unit) below the left front seat | No |
+| 4 | [Prepare a key](#keys) that belongs to the used module | No |
+| 5 | [Link the module to the engine](#step-1a-immobilizer) | Yes |
+| 6 | [Set the equipment of the car](#step-1b-spare-parts-programming-of-the-replacement-twice-unit) | Yes |
+| 7 | [Program all other keys](#step-2-marrying-keys-to-the-new-twice) | Yes |
+
+## Before you buy a used module
+
+*   The part number must be the same.
+*   It must come with a key that is programmed to it. Without this key you can't use the module.
+*   Preferably choose one from a car with the same number of doors, the same market and the same alarm.
+*   Ask if the module has been wet. Water below the seat is a known cause of failure. If your own module was wet, find the leak first.
+
+__Safety__: there are airbags in the car, often also in the seat. Disconnect the battery before you unplug a connector of the seat, and wait a few minutes. Don't switch on the ignition while a connector is loose.
+
 ## Exchanging broken TWICE (SAAB 9-5, SAAB 9-3 -2003)
 
 During one morning a SAAB 9-5 MY 2000 refused to open its doors with the remote key (‘banana style’). The day before it was operating just fine. Opening the vehicle was only possible by inserting the key in the driver’s door. Following abnormal behavior was observed when the key was in the ‘Ignition ON’ position after inserting the key in the ignition lock barrel:
@@ -57,14 +82,16 @@ In case of the subjected vehicle, this resulted in a list with all systems and t
 For this particular occasion, also B2121, B2122, B1262 and B1800 in the PMM Power Mirror Memory section were observed, but it is not sure if these were old DTCs or new ones related to the broken TWICE.
 
 In any case, the other DTCs confirmed that the TWICE was not operating as it should.
-Check fuses
 
-Check all fuses related to TWICE to exclude any other reason for TWICE disfunctioning.
-Replacing the TWICE unit
+### Check fuses
+
+Check all fuses related to TWICE to exclude any other reason for TWICE problems.
+
+### Replacing the TWICE unit
 
 Now it’s time to replace the TWICE unit. The TWICE is installed below the left front seat. Some people have been confronted with a soaked TWICE because of clogged AC drains or leakage of rain water. This particular TWICE failed without any special reason (The TWICE was opened for inspection, but no traces of moisture, water, corrosion etc.).
 
-### Replacement involves following steps:
+Replacement involves following steps:
 
 * Put the seat in the far rear position and remove the 2 Torx bolts at the front end of the rails
 * Put the seat in the front position, put the back rest as far as possible to the front and remove the 2 Torx bolts located at the other end of the rails.
@@ -72,20 +99,20 @@ Now it’s time to replace the TWICE unit. The TWICE is installed below the left
 * Take out the seat and place it where the feet of the passengers on the rear seat are normally located. Be careful with the wiring attached to the bottom of the seat, prevent any tension.
 * Remove the lower door sill. Carefully pry the sill upwards starting at one end and slowly working towards the other side.
 
-[![](exchanging_broken_twice-module_01.png)](exchanging_broken_twice-module_01.png)
+[![Lower door sill, marked with an arrow](replacing_twice_module_01.png)](replacing_twice_module_01.png)
     
 * Take out the black square plastic caps at the front rail mounting positions that hold the carpet to the body, de-press the small plastic pin and carefully pry out the un-locked black plug.
 
-[![](exchanging_broken_twice-module_02.png)](exchanging_broken_twice-module_02.png)
+[![Carpet clips at the front seat rail mounting positions](replacing_twice_module_02.png)](replacing_twice_module_02.png)
 
 * Fold away the carpet in the direction of the steering wheel until the ventilation duct is visible.
 * Remove the 10 mm plastic nut of the ventilation duct that is located above the TWICE unit.
 
-[![](exchanging_broken_twice-module_03.png)](exchanging_broken_twice-module_03.png)
+[![Plastic nut on the ventilation duct above the TWICE unit](replacing_twice_module_03.png)](replacing_twice_module_03.png)
 
 * Now the duct can be lifted sufficiently to access and remove the 3x 10 mm nuts holding the TWICE to the body.
 
-[![](exchanging_broken_twice-module_04.png)](exchanging_broken_twice-module_04.png)
+[![TWICE unit with its three nuts and connector locking lever marked](replacing_twice_module_04.png)](replacing_twice_module_04.png)
 
 * Carefully rotate the locking lever of the connector housing and remove the connector.
 * Take out the TWICE unit.
@@ -97,10 +124,10 @@ Basically there are two ways to get your new TWICE with matching key working.
 
 * Combine the banana and transponder of the new key with the lower housing and blade of the old key, matching the original ignition lock barrel. Use a vice and screwdriver to carefully split the key. Don’t damage the blade. Re-use the lower part of the old key and the transponder and banana of the new key. You typically only need to prepare 1 key like this, the other (original spare) key can be introduced via the normal procedure for marrying a key.
 
-[![](exchanging_broken_twice-key_01.png)](exchanging_broken_twice-key_01.png)
-[![](exchanging_broken_twice-key_02.png)](exchanging_broken_twice-key_02.png)
-[![](exchanging_broken_twice-key_03.png)](exchanging_broken_twice-key_03.png)
-[![](exchanging_broken_twice-key_04.png)](exchanging_broken_twice-key_04.png)
+[![Key with transponder and banana style remote](replacing_twice_key_01.png)](replacing_twice_key_01.png)
+[![Splitting the key using a vice and screwdriver](replacing_twice_key_02.png)](replacing_twice_key_02.png)
+[![Key split into lower and upper housing](replacing_twice_key_03.png)](replacing_twice_key_03.png)
+[![Lower housing with blade, transponder and upper housing](replacing_twice_key_04.png)](replacing_twice_key_04.png)
 
 * Be lucky and the key that comes with your replacement TWICE fits in your existing ignition lock barrel. Be sure to test the key with the door locks also, just in case.
 
@@ -186,8 +213,8 @@ It should now be possible to start the engine and drive the car. Depending on an
 
 All should work now without any errors.
 
-## Step 2: Marrying keys to the new TWICE
+### Step 2: Marrying keys to the new TWICE
 
-* Please follow the steps as described in the other tutorials here.
+* Follow the steps in [Adding a key](/content/technical_procedures/saab/security/adding_a_key.html). That page was written for the 9-3.
 * Make sure that all of your other keys and remotes are present before you start the procedure with Tech2.
 * This may also be a good time to exchange the batteries of the remotes to prevent any future issues.

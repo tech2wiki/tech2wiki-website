@@ -3,6 +3,6 @@ sort: 200
 ---
 # Service
 
-These technical procedures will guide you through the steps to undertake for accomplishing a certain functional goal.
+Maintenance functions of Holden cars.
 
 {% include list.liquid all=true %}

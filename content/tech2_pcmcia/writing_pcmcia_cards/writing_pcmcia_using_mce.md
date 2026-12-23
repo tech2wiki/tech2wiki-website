@@ -8,7 +8,7 @@ The Memory Card Explorer, in short MCE, is a versatile application which allows 
 ## Requirements
 
 Required hardware: 
-*   [Supported PCMCIA slot](/content/tech2_pcmcia/writing_pcmcia_cards/writing_pcmcia_hardware_compatibility.html) in a physical desktop/laptop computer.
+*   [Supported PCMCIA slot](/content/tech2_pcmcia/pcmcia_slot_compatibility/) in a physical desktop/laptop computer.
 
 Required software:
 *   Microsoft Windows
@@ -24,17 +24,17 @@ Click on `Start` → `Run` and type the following command:
 
 `devmgmt.msc` and press `enter`
 
-[![](write_mce_01_thumb.png)](write_mce_01.png)
+[![Windows Run dialog with devmgmt.msc entered](write_mce_01_thumb.png)](write_mce_01.png)
 
 Look for PCMCIA adapters and you may find for example `O2Micro OZ6912 Cardbus Controller`.
 
-[![](write_mce_02_thumb.png)](write_mce_02.png)
+[![Device Manager with the O2Micro CardBus controller selected](write_mce_02_thumb.png)](write_mce_02.png)
 
 Double click on the defined controller and navigate the `Resources` tab.
 
 The Memory Range resource settings, for example `FFAFF000-FFAFFFFF` need to be noted as this is the start address of the controller. This is needed to tell the MCE application to find the PCMCIA card.
 
-[![](write_mce_03_thumb.png)](write_mce_03.png)
+[![Resources tab with the controller's memory range](write_mce_03_thumb.png)](write_mce_03.png)
 
 For this particular PCMCIA adapter the memory starts at `FFAFF000-FFAFFFFF`
 
@@ -46,7 +46,7 @@ The command line, as an end result, will be like:
 
 `"C:\ElanPCCARD\Memory Card Explorer\MCE.EXE" wFFAdF`
 
-[![](write_mce_04_thumb.png)](write_mce_04.png)
+[![Shortcut properties with the MCE command in the Target field marked](write_mce_04_thumb.png)](write_mce_04.png)
 
 ## Starting the Memory Card Explorer
 
@@ -54,18 +54,18 @@ Copy the above mentioned command into the shortcut created by the installer or c
 
 Start the application using this shortcut.
 
-[![](write_mce_05_thumb.png)](write_mce_05.png)
+[![Memory Card Explorer splash screen](write_mce_05_thumb.png)](write_mce_05.png)
 
 Click 'OK' on the splash screen and wait for the PC-Card services to register.
 
-[![](write_mce_06_thumb.png)](write_mce_06.png)
+[![Message: Registering with Card Services](write_mce_06_thumb.png)](write_mce_06.png)
 
 Now the MCE will start and show the detected card which is inserted in the PCMCIA slot.
 
-[![](write_mce_07_thumb.png)](write_mce_07.png)
+[![Memory Card Explorer main window with the detected 32 MB card marked](write_mce_07_thumb.png)](write_mce_07.png)
 
 To make sure that your PCMCIA card and the slot has been detected click on the i icon at the top of the main interface.
 
-[![](write_mce_08_thumb.png)](write_mce_08.png)
+[![PC-Card Information window with the card's details](write_mce_08_thumb.png)](write_mce_08.png)
 
 Now the application is ready for reading, verifying and writing your linear flash card.
